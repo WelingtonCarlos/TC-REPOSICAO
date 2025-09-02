@@ -1,0 +1,7 @@
+node_modules
+dist
+.env
+coverage
+.prisma
+.nyc_output
+.DS_Store

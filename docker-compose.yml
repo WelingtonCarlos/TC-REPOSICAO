@@ -1,0 +1,41 @@
+version: '3.9'
+services:
+  postgres-core:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: core
+    ports: ["5433:5432"]
+    volumes: [core-db:/var/lib/postgresql/data]
+  postgres-sales:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: sales
+    ports: ["5434:5432"]
+    volumes: [sales-db:/var/lib/postgresql/data]
+
+  core-api:
+    build: ./core-api
+    environment:
+      - PORT=3000
+      - DATABASE_URL=postgresql://postgres:postgres@postgres-core:5432/core?schema=public
+      - SALES_BASE_URL=http://sales-service:3001
+      - INTERNAL_BEARER_TOKEN=changeme-internal-token
+    depends_on: [postgres-core]
+    ports: ["3000:3000"]
+
+  sales-service:
+    build: ./sales-service
+    environment:
+      - PORT=3001
+      - DATABASE_URL=postgresql://postgres:postgres@postgres-sales:5432/sales?schema=public
+      - INTERNAL_BEARER_TOKEN=changeme-internal-token
+    depends_on: [postgres-sales]
+    ports: ["3001:3001"]
+
+volumes:
+  core-db:
+  sales-db:

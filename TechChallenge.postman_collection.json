@@ -1,0 +1,234 @@
+{
+  "info": {
+    "name": "Tech Challenge \u2013 Core & Sales",
+    "_postman_id": "a1111111-b222-4ccc-8ddd-eeeeffff0001",
+    "description": "Cole\u00e7\u00e3o com todas as rotas do Core API e Sales Service.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Core API",
+      "item": [
+        {
+          "name": "Health",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{core_base}}/api/health",
+              "host": [
+                "{{core_base}}"
+              ],
+              "path": [
+                "api",
+                "health"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Vehicle",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"brand\": \"VW\", \"model\": \"Gol\", \"year\": 2018, \"color\": \"Prata\", \"priceCents\": 3500000, \"status\": \"ACTIVE\"}"
+            },
+            "url": {
+              "raw": "{{core_base}}/api/vehicles",
+              "host": [
+                "{{core_base}}"
+              ],
+              "path": [
+                "api",
+                "vehicles"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Vehicle",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"color\": \"Preto\", \"status\": \"INACTIVE\"}"
+            },
+            "url": {
+              "raw": "{{core_base}}/api/vehicles/:id",
+              "host": [
+                "{{core_base}}"
+              ],
+              "path": [
+                "api",
+                "vehicles",
+                ":id"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sales Service",
+      "item": [
+        {
+          "name": "Health",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{sales_base}}/api/health",
+              "host": [
+                "{{sales_base}}"
+              ],
+              "path": [
+                "api",
+                "health"
+              ]
+            }
+          }
+        },
+        {
+          "name": "List Vehicles for Sale (price asc)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{sales_base}}/api/vehicles?forSale=true",
+              "host": [
+                "{{sales_base}}"
+              ],
+              "path": [
+                "api",
+                "vehicles"
+              ],
+              "query": [
+                {
+                  "key": "forSale",
+                  "value": "true"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "List Sold (price asc)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{sales_base}}/api/vehicles/sold",
+              "host": [
+                "{{sales_base}}"
+              ],
+              "path": [
+                "api",
+                "vehicles",
+                "sold"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Sale",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"vehicleId\": \"seed-1\", \"buyerCpf\": \"12345678909\"}"
+            },
+            "url": {
+              "raw": "{{sales_base}}/api/sales",
+              "host": [
+                "{{sales_base}}"
+              ],
+              "path": [
+                "api",
+                "sales"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Payments Webhook (simulate PAID)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"payment_code\": \"<PAYMENT_CODE>\", \"status\": \"PAID\"}"
+            },
+            "url": {
+              "raw": "{{sales_base}}/api/payments/webhook",
+              "host": [
+                "{{sales_base}}"
+              ],
+              "path": [
+                "api",
+                "payments",
+                "webhook"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Payments Webhook (simulate CANCELED)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"payment_code\": \"<PAYMENT_CODE>\", \"status\": \"CANCELED\"}"
+            },
+            "url": {
+              "raw": "{{sales_base}}/api/payments/webhook",
+              "host": [
+                "{{sales_base}}"
+              ],
+              "path": [
+                "api",
+                "payments",
+                "webhook"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "core_base",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "sales_base",
+      "value": "http://localhost:3001"
+    }
+  ]
+}

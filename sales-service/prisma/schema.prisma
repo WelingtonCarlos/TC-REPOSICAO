@@ -1,0 +1,44 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  CANCELED
+}
+
+model VehicleProjection {
+  id          String   @id
+  brand       String
+  model       String
+  year        Int
+  color       String
+  priceCents  Int
+  isForSale   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  sales       Sale[]
+}
+
+model Sale {
+  id            String         @id @default(cuid())
+  vehicleId     String
+  buyerCpf      String
+  saleDate      DateTime?
+  paymentCode   String         @unique
+  paymentStatus PaymentStatus  @default(PENDING)
+  amountCents   Int
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  vehicle       VehicleProjection @relation(fields: [vehicleId], references: [id])
+
+  @@index([vehicleId])
+}

@@ -1,0 +1,13 @@
+{
+  "name": "tech-challenge-root",
+  "private": true,
+  "scripts": {
+    "install:all": "cd core-api && npm install && cd ../sales-service && npm install",
+    "up": "docker compose up -d --build",
+    "migrate": "docker compose exec core-api npx prisma migrate dev && docker compose exec sales-service npx prisma migrate dev",
+    "seed": "docker compose exec core-api npm run db:seed && docker compose exec sales-service npm run db:seed",
+    "bootstrap": "npm run up && npm run migrate && npm run seed",
+    "test:cov:all": "cd core-api && npm run test:cov && cd ../sales-service && npm run test:cov",
+    "down": "docker compose down -v"
+  }
+}
